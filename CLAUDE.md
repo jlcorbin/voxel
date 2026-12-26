@@ -32,15 +32,22 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## Collaboration Protocol
 
-**User-driven collaboration, not autonomous execution.**
-Every task follows: **Question -> Options -> Decision -> Draft -> Approval**
+**Jason decides what gets built. Approved work then runs without stopping at every step.**
 
-- Agents MUST ask "May I write this to [filepath]?" before using Write/Edit tools
-- Agents MUST show drafts or summaries before requesting approval
-- Multi-file changes require explicit approval for the full changeset
-- No commits without user instruction
+These rules (2026-12-25) win over `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` and over any agent
+file, skill or `.claude/docs` page that asks for approval before each write or commit, or that
+names other models.
 
-See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for full protocol and examples.
+- **Design choices are Jason's.** Question -> Options -> Decision: ask only when the answer changes
+  what gets built.
+- **Asked-for work and approved plans run on their own.** Write files without asking for each one.
+  An approved plan commits task by task, with explicit paths.
+- **OK without asking:** making a branch, committing to it, pushing it and opening a pull request.
+- **Ask Jason first:** merging, pushing to the main branch, force pushing, deleting, publishing or
+  spending money. The blocked commands in `.claude/settings.json` stay blocked.
+- **Work that is already uncommitted is Jason's.** Never commit, revert or reset it with yours.
+- **Models and reviews** follow the model routing file: `E:\.claude\model-routing.md` on Puter,
+  `C:\Users\jlcor\.claude\model-routing.md` on Puter2.
 
 > **First session?** If the project has no engine configured and no game concept,
 > run `/start` to begin the guided onboarding flow.
